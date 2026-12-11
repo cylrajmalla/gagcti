@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Suspense } from "react";
 import { Mail, MapPin } from "lucide-react";
 
@@ -16,6 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/contact",
   keywords: [
     "contact Good As Gold Cyber Technologies",
+    "Good As Gold Cyber Tech Inc. contact",
     "AI and cybersecurity consultation",
     "software engineering project inquiry",
   ],
@@ -54,11 +56,43 @@ export default function ContactPage() {
         description="Tell us about your business goals, team priorities, and the challenges you want to solve."
       />
 
-      <div className="mt-14 grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
+      <div className="mt-14 grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
         <section aria-labelledby="direct-contact-channels" className="space-y-4">
           <h2 id="direct-contact-channels" className="sr-only">
             Direct Contact Channels
           </h2>
+          <Reveal3D priority>
+            <TiltCard
+              maxTilt={6}
+              className="panel-surface rounded-[24px] border border-[#d7b57a]/25 p-6 hover:border-[#d7b57a]/55"
+            >
+              <div className="depth-1 relative z-10 space-y-4">
+                <Image
+                  src="/images/good-as-gold-logo.png"
+                  alt="Good As Gold Cyber Technologies Inc."
+                  width={580}
+                  height={208}
+                  className="h-14 w-auto object-contain"
+                />
+                <address className="grid gap-3 border-t border-white/10 pt-4 text-xs not-italic leading-6 text-stone-300 sm:grid-cols-2">
+                  <div>
+                    <p className="font-semibold uppercase tracking-[0.18em] text-[#f4d79b]">
+                      US Headquarters
+                    </p>
+                    <p>425 East 53rd Street</p>
+                    <p>New York, NY 10022</p>
+                  </div>
+                  <div>
+                    <p className="font-semibold uppercase tracking-[0.18em] text-[#f4d79b]">
+                      Nepal Office
+                    </p>
+                    <p>Gyaneshwor, Kathmandu</p>
+                    <p>Nepal</p>
+                  </div>
+                </address>
+              </div>
+            </TiltCard>
+          </Reveal3D>
           {contactOptions.map(({ label, value }, index) => (
             <Reveal3D key={label} priority delay={index * 70}>
               <TiltCard

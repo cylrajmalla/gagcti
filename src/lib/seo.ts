@@ -14,6 +14,8 @@ type PageSeoConfig = {
 };
 
 const defaultKeywords = [
+  "Good As Gold Cyber Technologies Inc.",
+  "Good As Gold Cyber Tech Inc.",
   "Good As Gold Cyber Technologies",
   "enterprise AI solutions",
   "LLM development",
@@ -50,11 +52,21 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       locale: "en_US",
       type: "website",
+      images: [
+        {
+          url: "/images/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: socialTitle,
+          type: "image/png",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
+      images: ["/images/og-image.png"],
     },
     robots: {
       index: !noIndex,
@@ -78,20 +90,30 @@ export function buildOrganizationGraphSchema() {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        alternateName: "Good As Gold Cyber Tech Inc.",
+        alternateName: ["Good As Gold Cyber Tech Inc.", SITE_SHORT_NAME],
         url: SITE_URL,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_URL}/icon.png`,
-          width: 512,
-          height: 512,
+          "@id": `${SITE_URL}/#logo`,
+          url: `${SITE_URL}/images/good-as-gold-logo-card.png`,
+          contentUrl: `${SITE_URL}/images/good-as-gold-logo-card.png`,
+          width: 800,
+          height: 360,
+          caption: SITE_NAME,
         },
+        image: [
+          `${SITE_URL}/images/good-as-gold-logo-card.png`,
+          `${SITE_URL}/images/good-as-gold-logo.png`,
+          `${SITE_URL}/icon-512.png`,
+        ],
         description:
           "Good As Gold Cyber Technologies Inc. delivers AI and LLM engineering, cybersecurity architecture, custom software development, data analytics, and global IT staff augmentation.",
         founder: {
           "@type": "Person",
+          "@id": `${SITE_URL}/#founder`,
           name: "Sahil Raj Malla",
           jobTitle: "Founder & CEO",
+          url: `${SITE_URL}/leadership`,
           image: `${SITE_URL}/images/leadership/sahil-raj-malla.jpg`,
         },
         address: [

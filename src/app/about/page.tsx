@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -85,41 +86,74 @@ export default function AboutPage() {
         description="Good As Gold Cyber Technologies Inc. combines technology expertise, strategic thinking, and global talent to help organizations build, modernize, secure, and scale their technology infrastructure."
       />
 
-      <Reveal3D priority className="mt-14 max-w-3xl space-y-5">
-        <p className="text-lg text-stone-200">
-          We help organizations turn ambitious digital strategies into practical results through secure architecture, modern software delivery, and meaningful business transformation.
-        </p>
-        <p className="text-stone-300">
-          From AI strategy and platform modernization to cybersecurity and custom engineering, we work as a strategic technology partner focused on sustainable growth and operational resilience.
-        </p>
-        <div className="flex flex-wrap gap-4">
-          <Link
-            href="/contact"
-            className="btn-gold-3d inline-flex items-center gap-2 rounded-full bg-[#d7b57a] px-5 py-3 text-sm font-semibold text-[#0a0b0d]"
+      <div className="mt-14 grid gap-8 lg:grid-cols-[1.18fr_0.82fr] lg:items-center">
+        <Reveal3D priority className="space-y-5">
+          <p className="text-lg text-stone-200">
+            We help organizations turn ambitious digital strategies into practical results through secure architecture, modern software delivery, and meaningful business transformation.
+          </p>
+          <p className="text-stone-300">
+            From AI strategy and platform modernization to cybersecurity and custom engineering, we work as a strategic technology partner focused on sustainable growth and operational resilience.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/contact"
+              className="btn-gold-3d inline-flex items-center gap-2 rounded-full bg-[#d7b57a] px-5 py-3 text-sm font-semibold text-[#0a0b0d]"
+            >
+              Start a Conversation <ArrowRight size={16} />
+            </Link>
+            <Link
+              href="/leadership"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#d7b57a]/60 hover:text-[#f4d79b]"
+            >
+              Meet Leadership
+            </Link>
+          </div>
+        </Reveal3D>
+
+        <Reveal3D priority delay={90}>
+          <TiltCard
+            maxTilt={6}
+            className="panel-surface rounded-[28px] border border-[#d7b57a]/30 p-7 hover:border-[#d7b57a]/60"
           >
-            Start a Conversation <ArrowRight size={16} />
-          </Link>
-          <Link
-            href="/leadership"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#d7b57a]/60 hover:text-[#f4d79b]"
-          >
-            Meet Leadership
-          </Link>
-        </div>
-      </Reveal3D>
+            <div className="depth-1 relative z-10 flex flex-col items-start gap-5">
+              <Image
+                src="/images/good-as-gold-logo.png"
+                alt="Good As Gold Cyber Technologies Inc. official logo"
+                width={580}
+                height={208}
+                className="h-16 w-auto object-contain drop-shadow-[0_0_20px_rgba(215,181,122,0.2)]"
+              />
+              <p className="text-sm leading-6 text-stone-300">
+                Headquartered in New York with engineering operations in Kathmandu, serving enterprise clients across five global regions.
+              </p>
+            </div>
+          </TiltCard>
+        </Reveal3D>
+      </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
         <Reveal3D>
           <section className="overflow-hidden rounded-[24px] border border-white/10 bg-[#090d12]">
             <div className="flex flex-wrap items-start justify-between gap-4 p-6">
-              <div>
-                <div className="mb-3 flex items-center gap-2 text-[#f4d79b]">
-                  <MapPin size={16} />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.24em]">
-                    Nepal Office
-                  </span>
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d7b57a]/35 bg-[#11151c] p-1.5">
+                  <Image
+                    src="/images/brand-emblem.png"
+                    alt="Good As Gold Cyber Tech Inc. emblem"
+                    width={36}
+                    height={36}
+                    className="h-7 w-7 object-contain"
+                  />
                 </div>
-                <h2 className="text-xl font-semibold text-white">Gyaneshwor, Kathmandu</h2>
+                <div>
+                  <div className="mb-1 flex items-center gap-2 text-[#f4d79b]">
+                    <MapPin size={14} />
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.24em]">
+                      Good As Gold Cyber Tech Inc. — Nepal Office
+                    </span>
+                  </div>
+                  <h2 className="text-xl font-semibold text-white">Gyaneshwor, Kathmandu</h2>
+                </div>
               </div>
               <a
                 href="https://www.openstreetmap.org/?mlat=27.7093&mlon=85.3291#map=16/27.7093/85.3291"
@@ -143,16 +177,27 @@ export default function AboutPage() {
         <Reveal3D delay={120}>
           <section className="overflow-hidden rounded-[24px] border border-white/10 bg-[#090d12]">
             <div className="flex flex-wrap items-start justify-between gap-4 p-6">
-              <div>
-                <div className="mb-3 flex items-center gap-2 text-[#f4d79b]">
-                  <MapPin size={16} />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.24em]">
-                    United States Headquarters
-                  </span>
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d7b57a]/35 bg-[#11151c] p-1.5">
+                  <Image
+                    src="/images/brand-emblem.png"
+                    alt="Good As Gold Cyber Tech Inc. emblem"
+                    width={36}
+                    height={36}
+                    className="h-7 w-7 object-contain"
+                  />
                 </div>
-                <h2 className="text-xl font-semibold text-white">
-                  425 East 53rd Street, New York, NY 10022
-                </h2>
+                <div>
+                  <div className="mb-1 flex items-center gap-2 text-[#f4d79b]">
+                    <MapPin size={14} />
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.24em]">
+                      Good As Gold Cyber Tech Inc. — US Headquarters
+                    </span>
+                  </div>
+                  <h2 className="text-xl font-semibold text-white">
+                    425 East 53rd Street, New York, NY 10022
+                  </h2>
+                </div>
               </div>
               <a
                 href="https://www.openstreetmap.org/?mlat=40.7554&mlon=-73.9635#map=16/40.7554/-73.9635"

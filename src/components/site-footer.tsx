@@ -7,24 +7,18 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.25fr_0.8fr_0.85fr_0.85fr_0.85fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#d7b57a]/35 bg-[#11151c] p-1.5">
-                <Image
-                  src="/images/brand-emblem.png"
-                  alt=""
-                  width={32}
-                  height={32}
-                  className="h-6 w-6 object-contain"
-                />
-              </div>
-              <div>
-                <div className="text-[0.8rem] font-semibold tracking-[0.34em] text-[#f3efe7]">
-                  GOOD AS GOLD
-                </div>
-                <div className="text-[0.6rem] font-medium uppercase tracking-[0.32em] text-[#d7b57a]">
-                  CYBER TECHNOLOGIES INC.
-                </div>
-              </div>
+            <Link
+              href="/"
+              className="group inline-flex items-center"
+              aria-label="Good As Gold Cyber Technologies Inc. — Home"
+            >
+              <Image
+                src="/images/good-as-gold-logo.png"
+                alt="Good As Gold Cyber Technologies Inc. logo"
+                width={580}
+                height={208}
+                className="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(215,181,122,0.18)] transition-transform duration-300 group-hover:scale-[1.02]"
+              />
             </Link>
             <p className="mt-5 max-w-md text-sm leading-7 text-stone-300">
               Pioneering the Future — AI, cybersecurity, software engineering, and global talent built for resilient digital growth.

@@ -38,9 +38,11 @@ const leadershipSchemas = [
       position: index + 1,
       item: {
         "@type": "Person",
+        ...(index === 0 ? { "@id": `${SITE_URL}/#founder` } : {}),
         name: person.name,
         jobTitle: person.role,
         description: person.bio,
+        url: `${SITE_URL}/leadership`,
         ...(person.photo ? { image: `${SITE_URL}${person.photo}` } : {}),
         worksFor: {
           "@id": `${SITE_URL}/#organization`,
@@ -138,18 +140,29 @@ export default function LeadershipPage() {
 
       <Reveal3D className="mt-20">
         <section
-          className="panel-surface rounded-[28px] border border-white/10 bg-[#090d12] p-8 sm:p-10"
+          className="panel-surface flex flex-col justify-between gap-8 rounded-[28px] border border-white/10 bg-[#090d12] p-8 sm:p-10 lg:flex-row lg:items-center"
           aria-labelledby="board"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b57a]">
-            Board of Directors
-          </p>
-          <h2 id="board" className="font-display mt-3 text-3xl font-semibold text-white">
-            Governance with a clear point of view.
-          </h2>
-          <p className="mt-5 max-w-2xl leading-7 text-stone-300">
-            Good As Gold Cyber Technologies Inc. maintains advisory and governance oversight focused on security accountability, responsible AI adoption, and durable client value across international engagements.
-          </p>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b57a]">
+              Board of Directors
+            </p>
+            <h2 id="board" className="font-display mt-3 text-3xl font-semibold text-white">
+              Governance with a clear point of view.
+            </h2>
+            <p className="mt-5 max-w-2xl leading-7 text-stone-300">
+              Good As Gold Cyber Technologies Inc. maintains advisory and governance oversight focused on security accountability, responsible AI adoption, and durable client value across international engagements.
+            </p>
+          </div>
+          <div className="shrink-0 rounded-2xl border border-[#d7b57a]/25 bg-[#0d1218]/90 px-6 py-5">
+            <Image
+              src="/images/good-as-gold-logo.png"
+              alt="Good As Gold Cyber Technologies Inc."
+              width={580}
+              height={208}
+              className="h-14 w-auto object-contain"
+            />
+          </div>
         </section>
       </Reveal3D>
     </main>

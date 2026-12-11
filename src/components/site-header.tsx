@@ -32,26 +32,17 @@ export function SiteHeader() {
         <div className="flex h-20 items-center justify-between gap-6 border-b border-white/10">
           <Link
             href="/"
-            className="group scene-3d flex items-center gap-3 text-left"
-            aria-label="Good As Gold Cyber Technologies Inc. home"
+            className="group scene-3d flex shrink-0 items-center py-1"
+            aria-label="Good As Gold Cyber Technologies Inc. — Home"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#d7b57a]/35 bg-[#11151c]/90 p-1.5 shadow-[0_0_22px_rgba(215,181,122,0.2)] transition-transform duration-300 group-hover:[transform:perspective(400px)_rotateY(16deg)_scale(1.06)]">
-              <Image
-                src="/images/brand-emblem.png"
-                alt=""
-                width={36}
-                height={36}
-                className="h-7 w-7 object-contain"
-              />
-            </div>
-            <div>
-              <div className="text-[0.7rem] font-semibold tracking-[0.32em] text-[#f3efe7]">
-                GOOD AS GOLD
-              </div>
-              <div className="text-[0.52rem] font-medium uppercase tracking-[0.28em] text-[#d7b57a]">
-                CYBER TECHNOLOGIES INC.
-              </div>
-            </div>
+            <Image
+              src="/images/good-as-gold-logo.png"
+              alt="Good As Gold Cyber Technologies Inc."
+              width={580}
+              height={208}
+              preload
+              className="h-11 w-auto object-contain drop-shadow-[0_0_18px_rgba(215,181,122,0.22)] transition-transform duration-300 group-hover:[transform:perspective(500px)_rotateY(6deg)_scale(1.03)] sm:h-12"
+            />
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
