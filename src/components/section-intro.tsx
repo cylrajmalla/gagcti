@@ -1,3 +1,5 @@
+import { Reveal3D } from "@/components/reveal-3d";
+
 type SectionIntroProps = {
   eyebrow?: string;
   title: string;
@@ -12,7 +14,7 @@ export function SectionIntro({
   align = "left",
 }: SectionIntroProps) {
   return (
-    <div
+    <Reveal3D
       className={
         align === "center"
           ? "mx-auto max-w-3xl text-center"
@@ -24,7 +26,7 @@ export function SectionIntro({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="font-['Space_Grotesk',sans-serif] text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+      <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {description ? (
@@ -32,6 +34,6 @@ export function SectionIntro({
           {description}
         </p>
       ) : null}
-    </div>
+    </Reveal3D>
   );
 }

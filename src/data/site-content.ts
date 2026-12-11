@@ -99,7 +99,7 @@ export const services: Service[] = [
     title: "Digital Transformation",
     description:
       "Modernize legacy systems, optimize workflows, adopt cloud technologies, and integrate intelligent automation.",
-    href: "/services",
+    href: "/contact?service=Digital+Transformation",
     icon: Workflow,
   },
 ];
@@ -119,66 +119,77 @@ export const leadership: LeadershipProfile[] = [
     role: "Founder & CEO",
     bio: "Sahil Raj Malla founded Good As Gold Cyber Technologies Inc. with a focus on practical innovation, secure engineering, and technology that creates lasting business value.",
     initials: "SRM",
+    photo: "/images/leadership/sahil-raj-malla.jpg",
   },
   {
     name: "Bigyan Pandey",
     role: "Chief Technology Officer",
     bio: "Bigyan leads the technology vision, architecture, and engineering foundations that turn ambitious ideas into secure, scalable products.",
     initials: "BP",
+    photo: "/images/leadership/bigyan-pandey.jpg",
   },
   {
     name: "Olivia Bennett",
     role: "Chief Marketing Officer",
     bio: "Olivia shapes the company narrative and market strategy, connecting Good As Gold's capabilities with the organizations they are built to serve.",
     initials: "OB",
+    photo: "/images/leadership/olivia-bennett.jpg",
   },
   {
     name: "Marcus Reynolds",
     role: "VP of Engineering",
     bio: "Marcus guides engineering delivery and team excellence across the systems and platforms that power client outcomes.",
     initials: "MR",
+    photo: "/images/leadership/marcus-reynolds.jpg",
   },
   {
     name: "Sophia Mitchell",
     role: "Head of Product",
     bio: "Sophia leads product direction and discovery, turning customer needs into focused, useful, and measurable digital experiences.",
     initials: "SM",
+    photo: "/images/leadership/sophia-mitchell.jpg",
   },
   {
     name: "Daniel Brooks",
     role: "Director of Cybersecurity",
     bio: "Daniel oversees security strategy and risk-minded delivery, helping make resilience a foundation of every technology decision.",
     initials: "DB",
+    photo: "/images/leadership/daniel-brooks.jpg",
   },
   {
     name: "Lauren Hayes",
     role: "VP of Business Development",
     bio: "Lauren builds strategic relationships and growth opportunities that connect clients with the right technology capabilities.",
     initials: "LH",
+    photo: "/images/leadership/lauren-hayes.jpg",
   },
   {
     name: "Ryan Foster",
     role: "Head of AI & Machine Learning",
     bio: "Ryan leads the development of practical AI and machine learning solutions that create intelligent, responsible business value.",
     initials: "RF",
+    photo: "/images/leadership/ryan-foster.jpg",
   },
   {
     name: "Natalie Carter",
     role: "Director of Operations",
     bio: "Natalie strengthens the operating systems, processes, and collaboration practices that keep delivery consistent and effective.",
     initials: "NC",
+    photo: "/images/leadership/natalie-carter.jpg",
   },
   {
     name: "Tal Shamir",
     role: "Director of Data & Analytics",
     bio: "Tal helps organizations turn complex information into clear insight through thoughtful data platforms, analytics, and measurement.",
     initials: "TS",
+    photo: "/images/leadership/tal-shamir.jpg",
   },
   {
     name: "Ronen Adler",
     role: "Head of Strategic Partnerships",
     bio: "Ronen develops long-term partnerships that expand capability, create shared opportunity, and support durable client success.",
     initials: "RA",
+    photo: "/images/leadership/ronen-adler.jpg",
   },
 ];
 
@@ -297,10 +308,10 @@ export const projectCategories = [
 ];
 
 export const stats = [
-  { label: "Global Delivery", value: "Global Delivery" },
-  { label: "AI-First", value: "AI-First" },
-  { label: "Security-Focused", value: "Security-Focused" },
-  { label: "Enterprise Ready", value: "Enterprise Ready" },
+  { label: "Global Markets Served", value: "5 Regions" },
+  { label: "LLM & Agent Engineering", value: "AI-First" },
+  { label: "Resilient Architecture", value: "Zero-Trust" },
+  { label: "Concept to Production", value: "Enterprise Ready" },
 ];
 
 export const careers = [

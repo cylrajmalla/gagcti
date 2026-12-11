@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { leadership } from "@/data/site-content";
 import { PageHeader } from "@/components/page-header";
+import { Reveal3D } from "@/components/reveal-3d";
+import { TiltCard } from "@/components/tilt-card";
+import { leadership } from "@/data/site-content";
 
 export const metadata: Metadata = {
   title: "Leadership",
@@ -19,46 +23,96 @@ export default function LeadershipPage() {
       />
 
       <section className="mt-14" aria-labelledby="leadership-team">
-        <div className="mb-7 flex items-end justify-between gap-5">
+        <Reveal3D className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b57a]">Leadership team</p>
-            <h2 id="leadership-team" className="mt-3 font-['Space_Grotesk',sans-serif] text-3xl font-semibold text-white">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b57a]">
+              Leadership team
+            </p>
+            <h2
+              id="leadership-team"
+              className="font-display mt-3 text-3xl font-semibold text-white sm:text-4xl"
+            >
               The people behind the mission.
             </h2>
           </div>
-        </div>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#f4d79b] transition-colors hover:text-white"
+          >
+            Connect with leadership <ArrowRight size={16} />
+          </Link>
+        </Reveal3D>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {leadership.map((person) => (
-            <article key={person.name} className="panel-surface overflow-hidden rounded-[28px] border border-white/10">
-              <div className="flex min-h-[260px] items-center justify-center bg-[radial-gradient(circle_at_center,_rgba(215,181,122,0.2),transparent_42%),linear-gradient(145deg,#151c23,#090d12)] p-8">
-                {person.photo ? (
-                  <Image src={person.photo} alt={person.name} width={192} height={192} className="h-48 w-48 rounded-full object-cover ring-1 ring-[#d7b57a]/50" />
-                ) : (
-                  <div className="flex h-48 w-48 items-center justify-center rounded-full border border-[#d7b57a]/45 bg-[#d7b57a]/10 text-4xl font-semibold tracking-[0.14em] text-[#f4d79b]">
-                    {person.initials}
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {leadership.map((person, index) => (
+            <Reveal3D key={person.name} delay={(index % 3) * 80} className="h-full">
+              <TiltCard
+                as="article"
+                maxTilt={7}
+                className="group panel-surface flex h-full flex-col overflow-hidden rounded-[28px] border border-white/10 hover:border-[#d7b57a]/55 hover:shadow-[0_28px_80px_rgba(215,181,122,0.12)]"
+              >
+                <div className="scene-3d relative flex min-h-[272px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,_rgba(215,181,122,0.22),transparent_48%),linear-gradient(145deg,#151c23,#090d12)] p-8">
+                  <div
+                    className="animate-pulse-halo pointer-events-none absolute h-52 w-52 rounded-full bg-[#d7b57a]/12 blur-2xl"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="orbit-ring-3d-a pointer-events-none absolute h-56 w-56 rounded-full border border-[#d7b57a]/25"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="orbit-ring-3d-b pointer-events-none absolute h-60 w-60 rounded-full border border-dashed border-white/10"
+                    aria-hidden="true"
+                  />
+
+                  <div className="depth-2 relative">
+                    {person.photo ? (
+                      <Image
+                        src={person.photo}
+                        alt={`${person.name}, ${person.role} at Good As Gold Cyber Technologies Inc.`}
+                        width={208}
+                        height={208}
+                        sizes="208px"
+                        preload={index < 3}
+                        className="h-48 w-48 rounded-full object-cover ring-2 ring-[#d7b57a]/55 transition-transform duration-500 group-hover:scale-[1.04] group-hover:ring-[#f4d79b]"
+                      />
+                    ) : (
+                      <div className="flex h-48 w-48 items-center justify-center rounded-full border border-[#d7b57a]/45 bg-[#d7b57a]/10 text-4xl font-semibold tracking-[0.14em] text-[#f4d79b]">
+                        {person.initials}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-              <div className="p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#d7b57a]">{person.role}</p>
-                <h3 className="mt-3 text-2xl font-semibold text-white">{person.name}</h3>
-                <p className="mt-4 leading-7 text-stone-300">{person.bio}</p>
-              </div>
-            </article>
+                </div>
+
+                <div className="depth-1 relative z-10 flex flex-1 flex-col p-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#d7b57a]">
+                    {person.role}
+                  </p>
+                  <h3 className="mt-3 text-2xl font-semibold text-white">{person.name}</h3>
+                  <p className="mt-4 leading-7 text-stone-300">{person.bio}</p>
+                </div>
+              </TiltCard>
+            </Reveal3D>
           ))}
         </div>
       </section>
 
-      <section className="mt-20 rounded-[28px] border border-white/10 bg-[#090d12] p-8 sm:p-10" aria-labelledby="board">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b57a]">Board of Directors</p>
-        <h2 id="board" className="mt-3 font-['Space_Grotesk',sans-serif] text-3xl font-semibold text-white">
-          Governance with a clear point of view.
-        </h2>
-        <p className="mt-5 max-w-2xl leading-7 text-stone-300">
-          Board member profiles and verified portraits will be added here as the company publishes its board information.
-        </p>
-      </section>
+      <Reveal3D className="mt-20">
+        <section
+          className="panel-surface rounded-[28px] border border-white/10 bg-[#090d12] p-8 sm:p-10"
+          aria-labelledby="board"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b57a]">
+            Board of Directors
+          </p>
+          <h2 id="board" className="font-display mt-3 text-3xl font-semibold text-white">
+            Governance with a clear point of view.
+          </h2>
+          <p className="mt-5 max-w-2xl leading-7 text-stone-300">
+            Good As Gold Cyber Technologies Inc. maintains advisory and governance oversight focused on security accountability, responsible AI adoption, and durable client value across international engagements.
+          </p>
+        </section>
+      </Reveal3D>
     </main>
   );
 }
