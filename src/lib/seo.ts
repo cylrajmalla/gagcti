@@ -1,0 +1,214 @@
+import type { Metadata } from "next";
+
+export const SITE_URL = "https://goodasgoldtech.com";
+export const SITE_NAME = "Good As Gold Cyber Technologies Inc.";
+export const SITE_SHORT_NAME = "Good As Gold";
+
+type PageSeoConfig = {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  absoluteTitle?: boolean;
+  noIndex?: boolean;
+};
+
+const defaultKeywords = [
+  "Good As Gold Cyber Technologies",
+  "enterprise AI solutions",
+  "LLM development",
+  "cybersecurity services",
+  "custom software engineering",
+  "data engineering and analytics",
+  "IT staff augmentation",
+  "digital transformation consulting",
+];
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords = [],
+  absoluteTitle = false,
+  noIndex = false,
+}: PageSeoConfig): Metadata {
+  const canonicalUrl = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+  const socialTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  const mergedKeywords = Array.from(new Set([...keywords, ...defaultKeywords]));
+
+  return {
+    title: absoluteTitle ? { absolute: title } : title,
+    description,
+    keywords: mergedKeywords,
+    alternates: {
+      canonical: path,
+    },
+    openGraph: {
+      title: socialTitle,
+      description,
+      url: canonicalUrl,
+      siteName: SITE_NAME,
+      locale: "en_US",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description,
+    },
+    robots: {
+      index: !noIndex,
+      follow: true,
+      googleBot: {
+        index: !noIndex,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+  };
+}
+
+export function buildOrganizationGraphSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        alternateName: "Good As Gold Cyber Tech Inc.",
+        url: SITE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/icon.png`,
+          width: 512,
+          height: 512,
+        },
+        description:
+          "Good As Gold Cyber Technologies Inc. delivers AI and LLM engineering, cybersecurity architecture, custom software development, data analytics, and global IT staff augmentation.",
+        founder: {
+          "@type": "Person",
+          name: "Sahil Raj Malla",
+          jobTitle: "Founder & CEO",
+          image: `${SITE_URL}/images/leadership/sahil-raj-malla.jpg`,
+        },
+        address: [
+          {
+            "@type": "PostalAddress",
+            streetAddress: "425 East 53rd Street",
+            addressLocality: "New York",
+            addressRegion: "NY",
+            postalCode: "10022",
+            addressCountry: "US",
+          },
+          {
+            "@type": "PostalAddress",
+            streetAddress: "Gyaneshwor",
+            addressLocality: "Kathmandu",
+            addressCountry: "NP",
+          },
+        ],
+        areaServed: ["Americas", "Europe", "Australia", "Middle East", "Asia-Pacific"],
+        knowsAbout: [
+          "Artificial Intelligence",
+          "Large Language Models",
+          "AI Agents",
+          "Cybersecurity",
+          "Zero-Trust Security Architecture",
+          "Custom Software Engineering",
+          "Data Engineering and Analytics",
+          "IT Staff Augmentation",
+          "Cloud and Digital Transformation",
+        ],
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: "clients@goodasgoldtech.com",
+            availableLanguage: ["English"],
+          },
+          {
+            "@type": "ContactPoint",
+            contactType: "sales",
+            email: "partnership@goodasgoldtech.com",
+            availableLanguage: ["English"],
+          },
+          {
+            "@type": "ContactPoint",
+            contactType: "recruitment",
+            email: "careers@goodasgoldtech.com",
+            availableLanguage: ["English"],
+          },
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+        inLanguage: "en-US",
+      },
+    ],
+  };
+}
+
+export function buildBreadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+export function buildServiceSchema({
+  name,
+  description,
+  path,
+  serviceType,
+  capabilities = [],
+}: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+  capabilities?: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}${path}#service`,
+    name,
+    serviceType,
+    description,
+    url: `${SITE_URL}${path}`,
+    provider: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    areaServed: ["Americas", "Europe", "Australia", "Middle East", "Asia-Pacific"],
+    ...(capabilities.length > 0
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `${name} Capabilities`,
+            itemListElement: capabilities.map((cap) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: cap,
+              },
+            })),
+          },
+        }
+      : {}),
+  };
+}

@@ -1,22 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Globe2, ArrowRight } from "lucide-react";
+import { ArrowRight, Globe2 } from "lucide-react";
 
 import { CyberScene3D } from "@/components/cyber-scene-3d";
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
 import { globalMarkets } from "@/data/site-content";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Global Presence",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Global Presence & International Delivery",
   description:
-    "Global technology delivery and collaboration across the Americas, Europe, Australia, the Middle East, and Asia-Pacific.",
-};
+    "International technology delivery and strategic partnerships across the Americas, Europe, Australia, the Middle East, and Asia-Pacific.",
+  path: "/global-presence",
+  keywords: [
+    "global software delivery network",
+    "international IT consulting",
+    "Americas Europe APAC technology partner",
+  ],
+});
+
+const globalPresenceSchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Global Presence", path: "/global-presence" },
+  ]),
+];
 
 export default function GlobalPresencePage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={globalPresenceSchemas} />
+
       <PageHeader
         eyebrow="Global Presence"
         title="GLOBAL THINKING. LOCAL EXECUTION."
@@ -24,7 +41,7 @@ export default function GlobalPresencePage() {
       />
 
       <div className="mt-14 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <Reveal3D>
+        <Reveal3D priority>
           <TiltCard maxTilt={5} className="panel-surface relative overflow-hidden rounded-[28px] border border-white/10 p-6">
             <div
               className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(215,181,122,0.16),transparent_30%)]"
@@ -39,7 +56,7 @@ export default function GlobalPresencePage() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           {globalMarkets.map((market, index) => (
-            <Reveal3D key={market} delay={index * 70}>
+            <Reveal3D key={market} priority delay={index * 70}>
               <TiltCard
                 maxTilt={8}
                 className="rounded-[24px] border border-white/10 bg-[#0d1218] p-5 hover:border-[#d7b57a]/55"
@@ -55,7 +72,7 @@ export default function GlobalPresencePage() {
             </Reveal3D>
           ))}
 
-          <Reveal3D delay={350}>
+          <Reveal3D priority delay={350}>
             <Link
               href="/contact?service=Global+Partnership"
               className="flex h-full flex-col justify-between rounded-[24px] border border-[#d7b57a]/35 bg-[#d7b57a]/10 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#d7b57a]/70"

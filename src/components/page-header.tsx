@@ -14,7 +14,10 @@ export function PageHeader({
   align = "left",
 }: PageHeaderProps) {
   return (
-    <Reveal3D className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl text-left"}>
+    <Reveal3D
+      priority
+      className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl text-left"}
+    >
       <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#d7b57a]">{eyebrow}</p>
       <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
         {title}

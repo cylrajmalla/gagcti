@@ -2,16 +2,42 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Cloud, Code2, Database, GitBranch, Rocket } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
 import { softwareLifecycle, technologyCategories } from "@/data/site-content";
+import { buildBreadcrumbSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Software Engineering",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Custom Software Engineering & SaaS Development",
   description:
-    "Custom software engineering, architecture, QA, deployment, and product delivery services from Good As Gold Cyber Technologies Inc.",
-};
+    "Full-lifecycle custom software engineering—web, mobile, SaaS platforms, APIs, cloud-native architecture, DevOps, and automated QA from concept to production.",
+  path: "/software-engineering",
+  keywords: [
+    "custom software engineering company",
+    "SaaS platform development",
+    "cloud-native software architecture",
+    "web and mobile application development",
+    "DevOps and QA automation",
+  ],
+});
+
+const softwareSchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "Software Engineering", path: "/software-engineering" },
+  ]),
+  buildServiceSchema({
+    name: "Custom Software Engineering & Cloud Delivery",
+    serviceType: "Software Engineering & Product Development",
+    description:
+      "End-to-end discovery, architecture, design, full-stack development, QA automation, deployment, and optimization for web, mobile, SaaS, and enterprise systems.",
+    path: "/software-engineering",
+    capabilities: technologyCategories,
+  }),
+];
 
 const badges = [
   { title: "Product engineering", icon: Code2 },
@@ -23,13 +49,15 @@ const badges = [
 export default function SoftwareEngineeringPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={softwareSchemas} />
+
       <PageHeader
         eyebrow="Software Engineering"
         title="FROM CONCEPT TO PRODUCTION."
         description="We support the complete software lifecycle, from discovery and architecture through deployment, optimization, and long-term feature evolution."
       />
 
-      <Reveal3D className="mt-14">
+      <Reveal3D priority className="mt-14">
         <div className="rounded-[30px] border border-white/10 bg-[#090d12] p-6 sm:p-8">
           <div className="flex flex-wrap gap-3">
             {softwareLifecycle.map((step, index) => (
@@ -62,12 +90,18 @@ export default function SoftwareEngineeringPage() {
       </Reveal3D>
 
       <Reveal3D delay={100} className="mt-16">
-        <div className="rounded-[28px] border border-white/10 bg-[#0d1217]/80 p-8">
+        <section
+          aria-labelledby="technology-categories-heading"
+          className="rounded-[28px] border border-white/10 bg-[#0d1217]/80 p-8"
+        >
           <div className="mb-6 flex items-center gap-3 text-[#f4d79b]">
             <GitBranch size={20} />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.28em]">
+            <h2
+              id="technology-categories-heading"
+              className="text-[11px] font-semibold uppercase tracking-[0.28em]"
+            >
               Technology categories
-            </span>
+            </h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {technologyCategories.map((category) => (
@@ -80,7 +114,7 @@ export default function SoftwareEngineeringPage() {
               </TiltCard>
             ))}
           </div>
-        </div>
+        </section>
       </Reveal3D>
 
       <Reveal3D className="mt-16 flex justify-center">

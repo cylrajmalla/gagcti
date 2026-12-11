@@ -2,20 +2,46 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
 import { services } from "@/data/site-content";
+import { buildBreadcrumbSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Technology & Engineering Services",
   description:
-    "AI, cybersecurity, software engineering, data, and digital transformation services from Good As Gold Cyber Technologies Inc.",
-};
+    "Explore Good As Gold Cyber Technologies Inc. services across AI & LLM engineering, cybersecurity, custom software development, data analytics, and IT staff augmentation.",
+  path: "/services",
+  keywords: [
+    "enterprise technology services",
+    "AI and cybersecurity consulting",
+    "custom software and data engineering services",
+    "IT staff augmentation services",
+  ],
+});
+
+const servicesSchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+  ]),
+  buildServiceSchema({
+    name: "Enterprise Technology & Engineering Services",
+    serviceType: "Technology Consulting & Engineering",
+    description:
+      "End-to-end AI solution building, cybersecurity, custom software engineering, data analytics, IT staff augmentation, and digital transformation.",
+    path: "/services",
+    capabilities: services.map((s) => s.title),
+  }),
+];
 
 export default function ServicesPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={servicesSchemas} />
+
       <PageHeader
         eyebrow="Services"
         title="Technology services built for complex goals."
@@ -24,7 +50,7 @@ export default function ServicesPage() {
 
       <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {services.map(({ title, description, href, icon: Icon }, index) => (
-          <Reveal3D key={title} delay={(index % 3) * 80} className="h-full">
+          <Reveal3D key={title} priority={index < 3} delay={(index % 3) * 80} className="h-full">
             <TiltCard
               maxTilt={8}
               className="group panel-surface flex h-full flex-col rounded-[24px] border border-white/10 p-6 hover:-translate-y-1 hover:border-[#d7b57a]/60 hover:shadow-[0_25px_80px_rgba(215,181,122,0.12)]"
@@ -38,6 +64,7 @@ export default function ServicesPage() {
               </p>
               <Link
                 href={href}
+                aria-label={`Explore ${title}`}
                 className="depth-1 relative z-10 mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#f4d79b] transition-colors group-hover:text-white"
               >
                 Explore Service <ArrowRight size={16} />

@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Reveal3D } from "@/components/reveal-3d";
 
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: "The page you requested could not be found on Good As Gold Cyber Technologies Inc.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
+
 export default function NotFound() {
   return (
     <main className="section-shell py-24">
-      <Reveal3D>
+      <Reveal3D priority>
         <div className="panel-surface rounded-[28px] border border-white/10 p-10 text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#d7b57a]">404</p>
           <h1 className="font-display mt-4 text-4xl font-semibold text-white sm:text-5xl">

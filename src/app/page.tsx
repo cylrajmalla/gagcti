@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { CyberScene3D } from "@/components/cyber-scene-3d";
+import { JsonLd } from "@/components/json-ld";
 import { Reveal3D } from "@/components/reveal-3d";
 import { SectionIntro } from "@/components/section-intro";
 import { TiltCard } from "@/components/tilt-card";
@@ -28,15 +30,57 @@ import {
   technologyCategories,
   whyGoodAsGold,
 } from "@/data/site-content";
+import { buildPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
+  description:
+    "Good As Gold Cyber Technologies Inc. delivers production AI & LLM engineering, zero-trust cybersecurity, custom software, data platforms, and global IT talent.",
+  path: "/",
+  absoluteTitle: true,
+  keywords: [
+    "AI software development company",
+    "LLM and AI agent engineering",
+    "zero-trust cybersecurity consulting",
+    "custom enterprise software development",
+    "global IT staff augmentation",
+  ],
+});
+
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: `${SITE_NAME} Core Capabilities`,
+  itemListElement: services.map((service, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Service",
+      name: service.title,
+      description: service.description,
+      url: service.href.startsWith("/contact")
+        ? `${SITE_URL}/services`
+        : `${SITE_URL}${service.href}`,
+      provider: {
+        "@id": `${SITE_URL}/#organization`,
+      },
+    },
+  })),
+};
 
 export default function Home() {
   return (
     <main>
-      <section className="section-shell relative pb-20 pt-16 sm:pt-20 lg:pb-28 lg:pt-24">
+      <JsonLd data={homeSchema} />
+
+      <section
+        aria-label="Good As Gold Cyber Technologies overview"
+        className="section-shell relative pb-20 pt-16 sm:pt-20 lg:pb-28 lg:pt-24"
+      >
         <div className="hero-glow gold-ring relative overflow-hidden rounded-[32px] border border-white/10 px-6 py-8 sm:px-8 lg:px-12 lg:py-12">
           <div className="mesh-bg absolute inset-0 opacity-80" aria-hidden="true" />
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr]">
-            <Reveal3D>
+            <Reveal3D priority>
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d7b57a]/30 bg-[#d7b57a]/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f4d79b]">
                 <Sparkles size={12} /> Global technology capability
               </div>
@@ -66,7 +110,7 @@ export default function Home() {
               </div>
             </Reveal3D>
 
-            <Reveal3D delay={120} className="scene-3d relative">
+            <Reveal3D priority className="scene-3d relative">
               <TiltCard
                 maxTilt={6}
                 className="animate-float-3d panel-surface relative overflow-hidden rounded-[28px] border border-white/10 p-5"
@@ -126,7 +170,7 @@ export default function Home() {
         </div>
       </div>
 
-      <section className="section-shell py-24">
+      <section aria-label="About Good As Gold" className="section-shell py-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
           <Reveal3D className="scene-3d relative">
             <TiltCard maxTilt={5} className="panel-surface relative overflow-hidden rounded-[28px] border border-white/10 p-6">
@@ -163,11 +207,25 @@ export default function Home() {
                 </Reveal3D>
               ))}
             </ul>
+            <div className="mt-8 flex flex-wrap gap-5">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#f4d79b] transition-colors hover:text-white"
+              >
+                About Our Global Offices <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/leadership"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-stone-300 transition-colors hover:text-[#f4d79b]"
+              >
+                Meet Our Leadership <ArrowRight size={16} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section-shell pb-24">
+      <section aria-label="Core technology services" className="section-shell pb-24">
         <SectionIntro
           eyebrow="Services"
           title="Focused technology capability for complex business needs."
@@ -189,6 +247,7 @@ export default function Home() {
                 </p>
                 <Link
                   href={href}
+                  aria-label={`Explore ${title}`}
                   className="depth-1 relative z-10 mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#f4d79b] transition-colors group-hover:text-white"
                 >
                   Explore Service <ArrowUpRight size={16} />
@@ -199,7 +258,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#090c11] py-24">
+      <section aria-label="Artificial intelligence engineering" className="bg-[#090c11] py-24">
         <div className="section-shell">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
             <div>
@@ -238,7 +297,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-shell py-24">
+      <section aria-label="Cybersecurity engineering" className="section-shell py-24">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <Reveal3D>
             <TiltCard maxTilt={6} className="panel-surface mesh-bg rounded-[28px] border border-white/10 p-6 sm:p-8">
@@ -307,7 +366,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#05080b] py-24">
+      <section aria-label="Software engineering lifecycle" className="bg-[#05080b] py-24">
         <div className="section-shell">
           <SectionIntro
             eyebrow="Software Engineering"
@@ -342,7 +401,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-shell py-24">
+      <section aria-label="Why Good As Gold" className="section-shell py-24">
         <SectionIntro eyebrow="Why Good As Gold" title="WHY GOOD AS GOLD?" align="center" />
         <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {whyGoodAsGold.map(({ id, title, description }, index) => (
@@ -364,7 +423,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#090d12] py-24">
+      <section aria-label="Industries served" className="bg-[#090d12] py-24">
         <div className="section-shell">
           <SectionIntro
             eyebrow="Industries"
@@ -392,7 +451,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-shell py-24">
+      <section aria-label="Global delivery presence" className="section-shell py-24">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <SectionIntro
@@ -427,7 +486,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#090d12] py-24">
+      <section aria-label="Solutions we build" className="bg-[#090d12] py-24">
         <div className="section-shell">
           <SectionIntro eyebrow="What We Build" title="WHAT WE BUILD" align="center" />
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -445,7 +504,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-shell py-24">
+      <section aria-label="Operational highlights" className="section-shell py-24">
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {stats.map((stat, index) => (
             <Reveal3D key={stat.label} delay={index * 70}>
@@ -465,7 +524,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-[#090d12] py-24">
+      <section aria-label="Careers call to action" className="bg-[#090d12] py-24">
         <div className="section-shell">
           <Reveal3D>
             <TiltCard maxTilt={4} className="panel-surface rounded-[28px] border border-white/10 p-6 sm:p-8 lg:p-10">

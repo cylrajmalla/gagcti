@@ -2,15 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BarChart3, Database, LineChart, SearchCheck, Sparkles } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
+import { buildBreadcrumbSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Data & Analytics",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Data Engineering, BI Dashboards & Analytics",
   description:
-    "Data engineering, analytics, dashboards, and AI-powered intelligence services from Good As Gold Cyber Technologies Inc.",
-};
+    "Transform fragmented data into real-time operational intelligence through modern data pipelines, warehouse architecture, BI dashboards, and predictive AI insights.",
+  path: "/data-analytics",
+  keywords: [
+    "data engineering services",
+    "business intelligence dashboards",
+    "data platform modernization",
+    "predictive analytics and AI insights",
+  ],
+});
 
 const capabilities = [
   {
@@ -35,6 +44,22 @@ const capabilities = [
   },
 ];
 
+const dataSchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "Data & Analytics", path: "/data-analytics" },
+  ]),
+  buildServiceSchema({
+    name: "Data Engineering & Business Intelligence Analytics",
+    serviceType: "Data Engineering & Analytics Consulting",
+    description:
+      "Data platform modernization, ETL/ELT pipelines, warehouse modeling, executive BI dashboards, and AI-powered decision intelligence.",
+    path: "/data-analytics",
+    capabilities: capabilities.map((c) => c.title),
+  }),
+];
+
 const signalLayers = [
   { name: "Ingestion & Pipelines", value: 94 },
   { name: "Warehouse Modeling", value: 88 },
@@ -46,6 +71,8 @@ const signalLayers = [
 export default function DataAnalyticsPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={dataSchemas} />
+
       <PageHeader
         eyebrow="Data & Analytics"
         title="Actionable intelligence for faster decisions."
@@ -54,7 +81,7 @@ export default function DataAnalyticsPage() {
 
       <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {capabilities.map(({ title, description, icon: Icon }, index) => (
-          <Reveal3D key={title} delay={index * 70} className="h-full">
+          <Reveal3D key={title} priority={index < 2} delay={index * 70} className="h-full">
             <TiltCard
               maxTilt={8}
               className="panel-surface h-full rounded-[24px] border border-white/10 p-6 hover:border-[#d7b57a]/55"

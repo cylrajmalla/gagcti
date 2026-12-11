@@ -3,16 +3,42 @@ import Link from "next/link";
 import { ArrowRight, DatabaseZap, Lock, Radar, Shield, ShieldCheck } from "lucide-react";
 
 import { CyberScene3D } from "@/components/cyber-scene-3d";
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
 import { securityCapabilities } from "@/data/site-content";
+import { buildBreadcrumbSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Cybersecurity",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Cybersecurity & Zero-Trust Architecture",
   description:
-    "Security assessment, app security, cloud security, vulnerability management, compliance support, and monitoring from Good As Gold Cyber Technologies Inc.",
-};
+    "Protect cloud infrastructure, applications, endpoints, and critical data with security assessments, vulnerability management, and zero-trust architecture.",
+  path: "/cybersecurity",
+  keywords: [
+    "cybersecurity consulting services",
+    "application and cloud security",
+    "zero-trust security architecture",
+    "vulnerability management and compliance",
+    "security assessment services",
+  ],
+});
+
+const cybersecuritySchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "Cybersecurity", path: "/cybersecurity" },
+  ]),
+  buildServiceSchema({
+    name: "Enterprise Cybersecurity & Zero-Trust Engineering",
+    serviceType: "Cybersecurity Consulting & Managed Protection",
+    description:
+      "Security assessment, application security, cloud and endpoint protection, vulnerability management, security architecture, and compliance support.",
+    path: "/cybersecurity",
+    capabilities: securityCapabilities,
+  }),
+];
 
 const focusAreas = [
   {
@@ -40,6 +66,8 @@ const focusAreas = [
 export default function CybersecurityPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={cybersecuritySchemas} />
+
       <PageHeader
         eyebrow="Cybersecurity"
         title="SECURITY BY DESIGN."
@@ -47,14 +75,14 @@ export default function CybersecurityPage() {
       />
 
       <div className="mt-14 grid gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
-        <Reveal3D>
+        <Reveal3D priority>
           <TiltCard maxTilt={6} className="panel-surface rounded-[28px] border border-white/10 p-6 sm:p-7">
             <div className="depth-1 relative z-10">
               <div className="mb-6 flex items-center gap-3 text-[#f4d79b]">
                 <ShieldCheck size={24} />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.28em]">
+                <h2 className="text-[11px] font-semibold uppercase tracking-[0.28em]">
                   Security-first delivery
-                </span>
+                </h2>
               </div>
               <div className="flex flex-wrap gap-2">
                 {securityCapabilities.map((item) => (
@@ -73,15 +101,15 @@ export default function CybersecurityPage() {
           </TiltCard>
         </Reveal3D>
 
-        <Reveal3D delay={120}>
+        <Reveal3D priority>
           <TiltCard maxTilt={5} className="rounded-[28px] border border-white/10 bg-[#0d1217]/90 p-6">
             <div className="depth-1 relative z-10">
               <div className="mb-4 flex items-center justify-between text-[#f4d79b]">
                 <div className="flex items-center gap-3">
                   <ShieldCheck size={22} />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.28em]">
+                  <h2 className="text-[10px] font-semibold uppercase tracking-[0.28em]">
                     Security architecture
-                  </span>
+                  </h2>
                 </div>
                 <span className="text-xs text-[#f4d79b]">3D Perimeter</span>
               </div>
@@ -106,24 +134,29 @@ export default function CybersecurityPage() {
         </Reveal3D>
       </div>
 
-      <div className="mt-20 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        {focusAreas.map(({ title, description, icon: Icon }, index) => (
-          <Reveal3D key={title} delay={index * 70} className="h-full">
-            <TiltCard
-              maxTilt={8}
-              className="panel-surface h-full rounded-[24px] border border-white/10 p-6 hover:border-[#d7b57a]/55"
-            >
-              <div className="depth-2 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d7b57a]/35 bg-[#d7b57a]/10 text-[#f4d79b]">
-                <Icon size={20} />
-              </div>
-              <h3 className="depth-1 relative z-10 text-xl font-semibold text-white">{title}</h3>
-              <p className="depth-1 relative z-10 mt-4 text-sm leading-7 text-stone-300">
-                {description}
-              </p>
-            </TiltCard>
-          </Reveal3D>
-        ))}
-      </div>
+      <section className="mt-20" aria-labelledby="cybersecurity-focus-areas">
+        <h2 id="cybersecurity-focus-areas" className="sr-only">
+          Core Cybersecurity Focus Areas
+        </h2>
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {focusAreas.map(({ title, description, icon: Icon }, index) => (
+            <Reveal3D key={title} delay={index * 70} className="h-full">
+              <TiltCard
+                maxTilt={8}
+                className="panel-surface h-full rounded-[24px] border border-white/10 p-6 hover:border-[#d7b57a]/55"
+              >
+                <div className="depth-2 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d7b57a]/35 bg-[#d7b57a]/10 text-[#f4d79b]">
+                  <Icon size={20} />
+                </div>
+                <h3 className="depth-1 relative z-10 text-xl font-semibold text-white">{title}</h3>
+                <p className="depth-1 relative z-10 mt-4 text-sm leading-7 text-stone-300">
+                  {description}
+                </p>
+              </TiltCard>
+            </Reveal3D>
+          ))}
+        </div>
+      </section>
 
       <Reveal3D className="mt-16 flex justify-center">
         <Link

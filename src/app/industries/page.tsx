@@ -2,20 +2,49 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
 import { industries } from "@/data/site-content";
+import { buildBreadcrumbSchema, buildPageMetadata, SITE_NAME } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Industries",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Industries Served",
   description:
-    "Industry expertise across FinTech, healthcare, SaaS, cybersecurity, logistics, manufacturing, and more.",
-};
+    "AI, cybersecurity, and custom software solutions tailored for FinTech, healthcare, SaaS, e-commerce, education, logistics, manufacturing, and enterprise sectors.",
+  path: "/industries",
+  keywords: [
+    "FinTech software and cybersecurity",
+    "healthcare technology engineering",
+    "SaaS product engineering",
+    "enterprise industry solutions",
+  ],
+});
+
+const industriesSchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Industries", path: "/industries" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${SITE_NAME} Industries Served`,
+    itemListElement: industries.map((industry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: industry.title,
+      description: industry.description,
+    })),
+  },
+];
 
 export default function IndustriesPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={industriesSchemas} />
+
       <PageHeader
         eyebrow="Industries"
         title="Industry alignment for high-stakes digital work."
@@ -24,7 +53,7 @@ export default function IndustriesPage() {
 
       <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-5">
         {industries.map(({ title, description, icon: Icon }, index) => (
-          <Reveal3D key={title} delay={(index % 5) * 60} className="h-full">
+          <Reveal3D key={title} priority={index < 5} delay={(index % 5) * 60} className="h-full">
             <TiltCard
               maxTilt={9}
               className="group flex h-full flex-col rounded-[24px] border border-white/10 bg-[#0d1218] p-5 hover:-translate-y-1 hover:border-[#d7b57a]/60"

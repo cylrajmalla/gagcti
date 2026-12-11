@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use",
   description:
-    "Terms of use governing access to the Good As Gold Cyber Technologies Inc. website and informational materials.",
-};
+    "Review the Terms of Use governing access to goodasgoldtech.com and informational materials published by Good As Gold Cyber Technologies Inc.",
+  path: "/terms",
+});
+
+const termsBreadcrumbs = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Terms of Use", path: "/terms" },
+]);
 
 const termsSections = [
   {
@@ -35,6 +43,8 @@ const termsSections = [
 export default function TermsPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={termsBreadcrumbs} />
+
       <PageHeader
         eyebrow="Terms"
         title="Terms of use."
@@ -43,7 +53,7 @@ export default function TermsPage() {
 
       <div className="mt-14 max-w-3xl space-y-6">
         {termsSections.map((section, index) => (
-          <Reveal3D key={section.title} delay={index * 60}>
+          <Reveal3D key={section.title} priority={index < 2} delay={index * 60}>
             <section className="panel-surface rounded-[24px] border border-white/10 p-6 sm:p-7">
               <h2 className="text-xl font-semibold text-white">{section.title}</h2>
               <p className="mt-3 text-sm leading-7 text-stone-300">{section.body}</p>

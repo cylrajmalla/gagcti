@@ -3,19 +3,58 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
 import { leadership } from "@/data/site-content";
+import { buildBreadcrumbSchema, buildPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Leadership",
-  description: "Meet the leadership team behind Good As Gold Cyber Technologies Inc.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Leadership Team",
+  description:
+    "Meet Founder & CEO Sahil Raj Malla, CTO Bigyan Pandey, and the executive leadership team guiding AI, cybersecurity, and engineering at Good As Gold Cyber Technologies Inc.",
+  path: "/leadership",
+  keywords: [
+    "Sahil Raj Malla",
+    "Bigyan Pandey",
+    "Good As Gold leadership team",
+    "cybersecurity executive team",
+    "AI technology leadership",
+  ],
+});
+
+const leadershipSchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Leadership", path: "/leadership" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${SITE_NAME} Executive Leadership`,
+    itemListElement: leadership.map((person, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Person",
+        name: person.name,
+        jobTitle: person.role,
+        description: person.bio,
+        ...(person.photo ? { image: `${SITE_URL}${person.photo}` } : {}),
+        worksFor: {
+          "@id": `${SITE_URL}/#organization`,
+        },
+      },
+    })),
+  },
+];
 
 export default function LeadershipPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={leadershipSchemas} />
+
       <PageHeader
         eyebrow="Leadership"
         title="People building what is next."
@@ -23,7 +62,7 @@ export default function LeadershipPage() {
       />
 
       <section className="mt-14" aria-labelledby="leadership-team">
-        <Reveal3D className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <Reveal3D priority className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#d7b57a]">
               Leadership team
@@ -45,7 +84,7 @@ export default function LeadershipPage() {
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {leadership.map((person, index) => (
-            <Reveal3D key={person.name} delay={(index % 3) * 80} className="h-full">
+            <Reveal3D key={person.name} priority={index < 3} delay={(index % 3) * 80} className="h-full">
               <TiltCard
                 as="article"
                 maxTilt={7}

@@ -247,6 +247,25 @@ p {
   z-index: 1;
 }
 
+.reveal-3d-block {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-3d-block[data-reveal="hidden"] {
+  opacity: 0;
+  transform: perspective(1100px) rotateX(8deg) translate3d(0, 26px, -28px);
+  transition: none;
+}
+
+.reveal-3d-block[data-reveal="visible"] {
+  opacity: 1;
+  transform: perspective(1100px) rotateX(0deg) translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

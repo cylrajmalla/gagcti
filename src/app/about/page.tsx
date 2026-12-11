@@ -11,15 +11,39 @@ import {
   Sparkles,
 } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
+import { buildBreadcrumbSchema, buildPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Us & Global Offices",
   description:
-    "Learn how Good As Gold Cyber Technologies Inc. combines AI, cybersecurity, engineering, and global delivery for transformative digital solutions.",
-};
+    "Discover how Good As Gold Cyber Technologies Inc. pairs New York headquarters and Kathmandu engineering talent to deliver AI, cybersecurity, and custom software worldwide.",
+  path: "/about",
+  keywords: [
+    "about Good As Gold Cyber Technologies",
+    "New York and Kathmandu technology company",
+    "global software and cybersecurity partner",
+  ],
+});
+
+const aboutSchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `About ${SITE_NAME}`,
+    url: `${SITE_URL}/about`,
+    mainEntity: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  },
+];
 
 const pillars = [
   {
@@ -53,13 +77,15 @@ export default function AboutPage() {
 
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={aboutSchemas} />
+
       <PageHeader
         eyebrow="About"
         title="Technology Without Boundaries."
         description="Good As Gold Cyber Technologies Inc. combines technology expertise, strategic thinking, and global talent to help organizations build, modernize, secure, and scale their technology infrastructure."
       />
 
-      <Reveal3D delay={80} className="mt-14 max-w-3xl space-y-5">
+      <Reveal3D priority className="mt-14 max-w-3xl space-y-5">
         <p className="text-lg text-stone-200">
           We help organizations turn ambitious digital strategies into practical results through secure architecture, modern software delivery, and meaningful business transformation.
         </p>

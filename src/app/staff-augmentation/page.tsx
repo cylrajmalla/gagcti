@@ -2,15 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, Users, Zap } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
+import { buildBreadcrumbSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Staff Augmentation",
+export const metadata: Metadata = buildPageMetadata({
+  title: "IT Staff Augmentation & Dedicated Engineering Teams",
   description:
-    "Highly skilled engineering and technology professionals to extend internal teams through IT staff augmentation from Good As Gold Cyber Technologies Inc.",
-};
+    "Scale delivery quickly with pre-vetted AI engineers, cybersecurity specialists, full-stack developers, and data architects integrated into your team.",
+  path: "/staff-augmentation",
+  keywords: [
+    "IT staff augmentation company",
+    "dedicated software engineering teams",
+    "hire AI and cybersecurity engineers",
+    "global tech talent augmentation",
+  ],
+});
 
 const offerings = [
   {
@@ -30,9 +39,27 @@ const offerings = [
   },
 ];
 
+const staffSchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "Staff Augmentation", path: "/staff-augmentation" },
+  ]),
+  buildServiceSchema({
+    name: "IT Staff Augmentation & Dedicated Technical Specialists",
+    serviceType: "IT Staff Augmentation",
+    description:
+      "Pre-vetted software engineers, AI specialists, cybersecurity analysts, and cloud/data professionals integrated directly into client engineering teams.",
+    path: "/staff-augmentation",
+    capabilities: offerings.map((o) => o.title),
+  }),
+];
+
 export default function StaffAugmentationPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={staffSchemas} />
+
       <PageHeader
         eyebrow="Staff Augmentation"
         title="Technology talent that fits your pace."
@@ -41,7 +68,7 @@ export default function StaffAugmentationPage() {
 
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {offerings.map(({ title, description, icon: Icon }, index) => (
-          <Reveal3D key={title} delay={index * 80} className="h-full">
+          <Reveal3D key={title} priority delay={index * 80} className="h-full">
             <TiltCard
               maxTilt={8}
               className="panel-surface h-full rounded-[24px] border border-white/10 p-6 hover:border-[#d7b57a]/55"

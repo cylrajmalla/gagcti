@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Good As Gold Cyber Technologies Inc. collects, protects, and handles information across our website and client engagements.",
-};
+    "Review how Good As Gold Cyber Technologies Inc. collects, safeguards, and processes contact and inquiry information across goodasgoldtech.com.",
+  path: "/privacy-policy",
+});
+
+const privacyBreadcrumbs = buildBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Privacy Policy", path: "/privacy-policy" },
+]);
 
 const sections = [
   {
@@ -35,6 +43,8 @@ const sections = [
 export default function PrivacyPolicyPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={privacyBreadcrumbs} />
+
       <PageHeader
         eyebrow="Privacy Policy"
         title="Responsible stewardship of your information."
@@ -43,7 +53,7 @@ export default function PrivacyPolicyPage() {
 
       <div className="mt-14 max-w-3xl space-y-6">
         {sections.map((section, index) => (
-          <Reveal3D key={section.title} delay={index * 60}>
+          <Reveal3D key={section.title} priority={index < 2} delay={index * 60}>
             <section className="panel-surface rounded-[24px] border border-white/10 p-6 sm:p-7">
               <h2 className="text-xl font-semibold text-white">{section.title}</h2>
               <p className="mt-3 text-sm leading-7 text-stone-300">{section.body}</p>

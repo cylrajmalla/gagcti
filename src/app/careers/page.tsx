@@ -2,27 +2,61 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BriefcaseBusiness, Sparkles } from "lucide-react";
 
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
 import { careers } from "@/data/site-content";
+import { buildBreadcrumbSchema, buildPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Careers",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Careers in AI, Cybersecurity & Engineering",
   description:
-    "Explore career opportunities in AI, cybersecurity, software engineering, data, and cloud at Good As Gold Cyber Technologies Inc.",
-};
+    "Join Good As Gold Cyber Technologies Inc. Explore remote and global engineering careers across AI & LLM systems, cybersecurity, full-stack software, and data platforms.",
+  path: "/careers",
+  keywords: [
+    "AI engineer jobs",
+    "cybersecurity analyst careers",
+    "remote full-stack developer jobs",
+    "data platform engineer jobs",
+    "Good As Gold careers",
+  ],
+});
+
+const careersSchemas = [
+  buildBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Careers", path: "/careers" },
+  ]),
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `Careers at ${SITE_NAME}`,
+    url: `${SITE_URL}/careers`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: careers.map((role, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: `${role.title} (${role.type} — ${role.location})`,
+        url: `${SITE_URL}/contact?role=${encodeURIComponent(role.title)}`,
+      })),
+    },
+  },
+];
 
 export default function CareersPage() {
   return (
     <main className="section-shell py-16 sm:py-20">
+      <JsonLd data={careersSchemas} />
+
       <PageHeader
         eyebrow="Careers"
         title="BUILD WHAT'S NEXT."
         description="We are building a technology organization focused on AI, cybersecurity, software engineering, data, and cloud transformation."
       />
 
-      <Reveal3D className="mt-14">
+      <Reveal3D priority className="mt-14">
         <div className="rounded-[28px] border border-white/10 bg-[#090d12] p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
@@ -43,9 +77,9 @@ export default function CareersPage() {
         </div>
       </Reveal3D>
 
-      <div id="open-roles" className="mt-12 grid gap-6 scroll-mt-24">
+      <section id="open-roles" aria-label="Open career opportunities" className="mt-12 grid gap-6 scroll-mt-24">
         {careers.map(({ title, type, location }, index) => (
-          <Reveal3D key={title} delay={index * 70}>
+          <Reveal3D key={title} priority={index < 2} delay={index * 70}>
             <TiltCard
               maxTilt={5}
               className="panel-surface flex flex-col gap-4 rounded-[24px] border border-white/10 p-6 hover:border-[#d7b57a]/55 sm:flex-row sm:items-center sm:justify-between"
@@ -65,6 +99,7 @@ export default function CareersPage() {
               </div>
               <Link
                 href={`/contact?role=${encodeURIComponent(title)}`}
+                aria-label={`Apply for ${title}`}
                 className="depth-1 relative z-10 inline-flex items-center gap-2 text-sm font-semibold text-[#f4d79b] transition-colors hover:text-white"
               >
                 Apply Now <ArrowRight size={16} />
@@ -72,7 +107,7 @@ export default function CareersPage() {
             </TiltCard>
           </Reveal3D>
         ))}
-      </div>
+      </section>
 
       <Reveal3D className="mt-16">
         <div className="rounded-[28px] border border-white/10 bg-[#0d1217] p-8">

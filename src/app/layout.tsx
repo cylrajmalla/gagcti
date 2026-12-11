@@ -1,85 +1,78 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { buildOrganizationGraphSchema, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],
+  display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#06070a",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://goodasgoldtech.com"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
-    default: "Good As Gold Cyber Technologies Inc. | AI, Cybersecurity & Software",
-    template: "%s | Good As Gold Cyber Technologies Inc.",
+    default: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Good As Gold Cyber Technologies Inc. builds AI, cybersecurity, software, data, and digital transformation solutions for organizations worldwide.",
-  keywords: [
-    "AI solutions",
-    "cybersecurity",
-    "software engineering",
-    "data analytics",
-    "digital transformation",
-    "IT staff augmentation",
-  ],
+    "Good As Gold Cyber Technologies Inc. builds production AI & LLM systems, zero-trust cybersecurity, custom software, data platforms, and global engineering teams.",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
-    title: "Good As Gold Cyber Technologies Inc.",
+    title: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
     description:
-      "AI, cybersecurity, software, and digital transformation solutions for organizations worldwide.",
-    url: "https://goodasgoldtech.com",
-    siteName: "Good As Gold Cyber Technologies Inc.",
+      "Production AI & LLM systems, zero-trust cybersecurity, custom software engineering, data analytics, and global IT staff augmentation.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Good As Gold Cyber Technologies Inc.",
+    title: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
     description:
-      "Good As Gold Cyber Technologies Inc. builds AI, cybersecurity, software, data, and digital transformation solutions for organizations worldwide.",
+      "Production AI & LLM systems, zero-trust cybersecurity, custom software engineering, data analytics, and global IT staff augmentation.",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Good As Gold Cyber Technologies Inc.",
-  url: "https://goodasgoldtech.com",
-  logo: "https://goodasgoldtech.com/icon.png",
-  founder: {
-    "@type": "Person",
-    name: "Sahil Raj Malla",
-    jobTitle: "Founder & CEO",
-  },
-  address: [
-    {
-      "@type": "PostalAddress",
-      streetAddress: "425 East 53rd Street",
-      addressLocality: "New York",
-      addressRegion: "NY",
-      postalCode: "10022",
-      addressCountry: "US",
-    },
-    {
-      "@type": "PostalAddress",
-      streetAddress: "Gyaneshwor",
-      addressLocality: "Kathmandu",
-      addressCountry: "NP",
-    },
-  ],
-};
+const organizationGraphSchema = buildOrganizationGraphSchema();
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -91,10 +84,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to main content
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
+        <JsonLd data={organizationGraphSchema} />
         <div className="relative min-h-screen overflow-x-clip">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(215,181,122,0.18),transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(77,94,121,0.18),transparent_25%)]" />
           <div className="relative z-10">
