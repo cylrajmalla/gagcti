@@ -363,9 +363,19 @@ export function CyberScene3D({
       container.setPointerCapture?.(e.pointerId);
     };
 
-    const onPointerUp = (e: PointerEvent) => {
+    const endDrag = (e?: PointerEvent) => {
       isDragging = false;
-      container.releasePointerCapture?.(e.pointerId);
+      if (e) {
+        container.releasePointerCapture?.(e.pointerId);
+      }
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      endDrag(e);
+    };
+
+    const onPointerCancel = (e: PointerEvent) => {
+      endDrag(e);
     };
 
     const onPointerLeave = () => {
@@ -377,6 +387,7 @@ export function CyberScene3D({
     container.addEventListener("pointermove", onPointerMove);
     container.addEventListener("pointerdown", onPointerDown);
     container.addEventListener("pointerup", onPointerUp);
+    container.addEventListener("pointercancel", onPointerCancel);
     container.addEventListener("pointerleave", onPointerLeave);
 
     const fov = 3.2;
@@ -569,6 +580,7 @@ export function CyberScene3D({
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("pointerdown", onPointerDown);
       container.removeEventListener("pointerup", onPointerUp);
+      container.removeEventListener("pointercancel", onPointerCancel);
       container.removeEventListener("pointerleave", onPointerLeave);
     };
   }, [variant, compact]);

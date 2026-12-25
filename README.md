@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Good As Gold Cyber Technologies Inc. — Marketing Website
 
-## Getting Started
+This repository is the public marketing website for [Good As Gold Cyber Technologies Inc.](https://goodasgoldtech.com). It is a statically generated Next.js App Router site (TypeScript, React, Tailwind CSS) covering services, industries, leadership, careers, and contact.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20 or later
+- npm
+
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Edit `.env.local` with the values for your environment. Do not commit real secrets.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_GALLI_MAP_KEY` | For live maps | Public Galli Maps access token used by the office iframes on `/about`. If unset, the page shows an address fallback instead of an empty map. |
+| `RESEND_API_KEY` | For server-side email | Resend API key used by `POST /api/contact`. |
+| `CONTACT_FROM_EMAIL` | For server-side email | Verified Resend sender, for example `Good As Gold Website <noreply@goodasgoldtech.com>`. |
+| `CONTACT_TO_EMAIL` | Optional | Catch-all destination inbox. If unset, inquiries route by topic to `careers@`, `partnership@`, or `clients@` at `goodasgoldtech.com`. |
 
-## Learn More
+The contact form submits to the Next.js route handler when `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` are set. If email delivery is not configured, or the provider request fails, the form falls back to a `mailto:` draft so visitors can still send the inquiry from their mail app.
 
-To learn more about Next.js, take a look at the following resources:
+Set the same variables on the host that runs `next start` (or the equivalent Node server). `NEXT_PUBLIC_GALLI_MAP_KEY` is inlined at build time, so rebuild after changing it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev      # local development server
+npm run lint     # ESLint
+npx tsc --noEmit # TypeScript check
+npm run build    # production build
+npm run start    # serve the production build
+```
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This app expects a Node.js host that can run `next build` and `next start`. Route handlers such as `/api/contact` are not available from a purely static file export.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install dependencies with `npm ci`.
+2. Set the environment variables above.
+3. Run `npm run build`.
+4. Start the server with `npm run start`.
+
+Security headers, including Content-Security-Policy, are defined in `next.config.ts`.
