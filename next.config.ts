@@ -31,6 +31,26 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    // Two rules are required for OpenNext: `/:path*` is not substituted on `/`.
+    // Host values are anchored because some adapters do not auto-anchor them.
+    const wwwHost = [{ type: "host" as const, value: "^www\\.goodasgoldtech\\.com$" }];
+
+    return [
+      {
+        source: "/",
+        has: wwwHost,
+        destination: "https://goodasgoldtech.com/",
+        statusCode: 301,
+      },
+      {
+        source: "/:path+",
+        has: wwwHost,
+        destination: "https://goodasgoldtech.com/:path+",
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

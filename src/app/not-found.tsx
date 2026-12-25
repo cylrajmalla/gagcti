@@ -7,10 +7,6 @@ import { Reveal3D } from "@/components/reveal-3d";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description: "The page you requested could not be found on Good As Gold Cyber Technologies Inc.",
-  robots: {
-    index: false,
-    follow: true,
-  },
 };
 
 export default function NotFound() {

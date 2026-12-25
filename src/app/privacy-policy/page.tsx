@@ -10,6 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Review how Good As Gold Cyber Technologies Inc. collects, safeguards, and processes contact and inquiry information across goodasgoldtech.com.",
   path: "/privacy-policy",
+  noIndex: true,
 });
 
 const privacyBreadcrumbs = buildBreadcrumbSchema([

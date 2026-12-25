@@ -10,6 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Review the Terms of Use governing access to goodasgoldtech.com and informational materials published by Good As Gold Cyber Technologies Inc.",
   path: "/terms",
+  noIndex: true,
 });
 
 const termsBreadcrumbs = buildBreadcrumbSchema([
