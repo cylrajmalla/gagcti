@@ -46,6 +46,44 @@ const aboutSchemas = [
   },
 ];
 
+function OfficeMap({
+  title,
+  lat,
+  lng,
+  markerLabel,
+}: {
+  title: string;
+  lat: string;
+  lng: string;
+  markerLabel: string;
+}) {
+  const galliMapKey = process.env.NEXT_PUBLIC_GALLI_MAP_KEY?.trim() ?? "";
+
+  if (!galliMapKey) {
+    return (
+      <div className="flex h-[320px] w-full items-center justify-center bg-[#07090d] px-6 text-center sm:h-[360px]">
+        <p className="max-w-sm text-sm leading-6 text-stone-300">
+          The interactive map is unavailable right now. Use Open Map to view this office location.
+        </p>
+      </div>
+    );
+  }
+
+  const src = `https://gallimap.com/static/map.html?lat=${lat}&lng=${lng}&markerColor=%23d7b57a&markerLabel=${encodeURIComponent(markerLabel)}&accessToken=${encodeURIComponent(galliMapKey)}`;
+
+  return (
+    <iframe
+      title={title}
+      src={src}
+      className="h-[320px] w-full border-0 sm:h-[360px]"
+      loading="lazy"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+    />
+  );
+}
+
 const pillars = [
   {
     title: "Global technology capability",
@@ -74,8 +112,6 @@ const pillars = [
 ];
 
 export default function AboutPage() {
-  const galliMapKey = process.env.NEXT_PUBLIC_GALLI_MAP_KEY ?? "";
-
   return (
     <main className="section-shell py-16 sm:py-20">
       <JsonLd data={aboutSchemas} />
@@ -164,12 +200,11 @@ export default function AboutPage() {
                 Open Map <ArrowUpRight size={14} />
               </a>
             </div>
-            <iframe
+            <OfficeMap
               title="Good As Gold Cyber Tech Inc. Nepal office in Gyaneshwor, Kathmandu"
-              src={`https://gallimap.com/static/map.html?lat=27.709299804378418&lng=85.32909097152516&markerColor=%23d7b57a&markerLabel=${encodeURIComponent("Good As Gold Cyber Tech Inc. - Nepal Office")}&accessToken=${encodeURIComponent(galliMapKey)}`}
-              className="h-[320px] w-full border-0 sm:h-[360px]"
-              loading="lazy"
-              allowFullScreen
+              lat="27.709299804378418"
+              lng="85.32909097152516"
+              markerLabel="Good As Gold Cyber Tech Inc. - Nepal Office"
             />
           </section>
         </Reveal3D>
@@ -208,12 +243,11 @@ export default function AboutPage() {
                 Open Map <ArrowUpRight size={14} />
               </a>
             </div>
-            <iframe
+            <OfficeMap
               title="Good As Gold Cyber Tech Inc. United States headquarters at 425 East 53rd Street, New York"
-              src={`https://gallimap.com/static/map.html?lat=40.7554162&lng=-73.9634544&markerColor=%23d7b57a&markerLabel=${encodeURIComponent("Good As Gold Cyber Tech Inc. - United States Headquarters")}&accessToken=${encodeURIComponent(galliMapKey)}`}
-              className="h-[320px] w-full border-0 sm:h-[360px]"
-              loading="lazy"
-              allowFullScreen
+              lat="40.7554162"
+              lng="-73.9634544"
+              markerLabel="Good As Gold Cyber Tech Inc. - United States Headquarters"
             />
           </section>
         </Reveal3D>

@@ -38,6 +38,10 @@ const sections = [
     title: "5. Your Choices & Contact",
     body: "You may request access to, correction of, or deletion of contact information you have submitted by reaching out to clients@goodasgoldtech.com.",
   },
+  {
+    title: "6. Third-Party Services",
+    body: "Office maps on this website are provided by Galli Maps (gallimap.com). When a map loads, that provider may receive technical data such as your IP address, browser information, and the page requested. When you submit the contact form, our email delivery provider receives the information you submit, along with related technical data such as IP address, so the inquiry can be delivered to our team.",
+  },
 ];
 
 export default function PrivacyPolicyPage() {
