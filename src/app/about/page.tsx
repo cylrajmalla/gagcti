@@ -16,7 +16,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
-import { buildBreadcrumbSchema, buildPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us & Global Offices",
@@ -36,10 +36,13 @@ const aboutSchemas = [
     { name: "About", path: "/about" },
   ]),
   {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    name: `About ${SITE_NAME}`,
-    url: `${SITE_URL}/about`,
+    ...buildWebPageSchema({
+      name: `About ${SITE_NAME}`,
+      description:
+        "Discover how Good As Gold Cyber Technologies Inc. pairs New York headquarters and Kathmandu engineering talent to deliver AI, cybersecurity, and custom software worldwide.",
+      path: "/about",
+      type: "AboutPage",
+    }),
     mainEntity: {
       "@id": `${SITE_URL}/#organization`,
     },

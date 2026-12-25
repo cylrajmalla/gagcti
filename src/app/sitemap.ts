@@ -24,7 +24,7 @@ const sitemapEntries: {
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
 ];
 
-const LAST_MODIFIED = new Date("2026-12-11T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-25T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return sitemapEntries.map(({ path, priority, changeFrequency }) => ({
