@@ -8,10 +8,6 @@ import { OG_IMAGE_ALT, OG_IMAGE_PATH, SITE_NAME } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description: "The page you requested could not be found on Good As Gold Cyber Technologies Inc.",
-  robots: {
-    index: false,
-    follow: true,
-  },
   openGraph: {
     title: `Page Not Found | ${SITE_NAME}`,
     description: "The page you requested could not be found on Good As Gold Cyber Technologies Inc.",

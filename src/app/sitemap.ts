@@ -20,11 +20,9 @@ const sitemapEntries: {
   { path: "/industries", priority: 0.8, changeFrequency: "monthly" },
   { path: "/global-presence", priority: 0.8, changeFrequency: "monthly" },
   { path: "/careers", priority: 0.8, changeFrequency: "weekly" },
-  { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
-  { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
 ];
 
-const LAST_MODIFIED = new Date("2026-12-25T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-11T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return sitemapEntries.map(({ path, priority, changeFrequency }) => ({
