@@ -122,26 +122,7 @@ export default function StaffAugmentationPage() {
         </p>
       </Reveal3D>
 
-      <div className="mt-14 grid gap-6 md:grid-cols-3">
-        {offerings.map(({ title, description, icon: Icon }, index) => (
-          <Reveal3D key={title} priority delay={index * 80} className="h-full">
-            <TiltCard
-              maxTilt={8}
-              className="panel-surface h-full rounded-[24px] border border-white/10 p-6 hover:border-[#d7b57a]/55"
-            >
-              <div className="depth-2 mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d7b57a]/35 bg-[#d7b57a]/10 text-[#f4d79b]">
-                <Icon size={20} />
-              </div>
-              <h2 className="depth-1 relative z-10 text-xl font-semibold text-white">{title}</h2>
-              <p className="depth-1 relative z-10 mt-4 text-sm leading-7 text-stone-300">
-                {description}
-              </p>
-            </TiltCard>
-          </Reveal3D>
-        ))}
-      </div>
-
-      <section className="mt-20" aria-labelledby="staff-capabilities-heading">
+      <section className="mt-14" aria-labelledby="staff-capabilities-heading">
         <Reveal3D>
           <h2
             id="staff-capabilities-heading"
@@ -151,21 +132,25 @@ export default function StaffAugmentationPage() {
           </h2>
         </Reveal3D>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {staffCapabilityDetails.map((capability, index) => (
-            <Reveal3D key={capability.title} delay={index * 70} className="h-full">
-              <TiltCard
-                maxTilt={7}
-                className="panel-surface h-full rounded-[24px] border border-white/10 p-6 hover:border-[#d7b57a]/55"
-              >
-                <h3 className="depth-1 relative z-10 text-xl font-semibold text-white">
-                  {capability.title}
-                </h3>
-                <p className="depth-1 relative z-10 mt-4 text-sm leading-7 text-stone-300">
-                  {capability.description}
-                </p>
-              </TiltCard>
-            </Reveal3D>
-          ))}
+          {offerings.map(({ title, icon: Icon }, index) => {
+            const detail = staffCapabilityDetails[index];
+            return (
+              <Reveal3D key={title} priority delay={index * 80} className="h-full">
+                <TiltCard
+                  maxTilt={8}
+                  className="panel-surface h-full rounded-[24px] border border-white/10 p-6 hover:border-[#d7b57a]/55"
+                >
+                  <div className="depth-2 mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#d7b57a]/35 bg-[#d7b57a]/10 text-[#f4d79b]">
+                    <Icon size={20} />
+                  </div>
+                  <h3 className="depth-1 relative z-10 text-xl font-semibold text-white">{title}</h3>
+                  <p className="depth-1 relative z-10 mt-4 text-sm leading-7 text-stone-300">
+                    {detail?.description}
+                  </p>
+                </TiltCard>
+              </Reveal3D>
+            );
+          })}
         </div>
       </section>
 

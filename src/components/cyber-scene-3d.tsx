@@ -487,30 +487,37 @@ export function CyberScene3D({
       // Draw elevated 3D global flight/signal arcs (for globe variant)
       geometry.arcs.forEach((arc, arcIdx) => {
         const pts = arc.map((p) => project(rotate3D(p, rx, ry, rz), baseRadius));
+        if (pts.length === 0) return;
         ctx.beginPath();
         pts.forEach((pt, idx) => {
           if (idx === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         });
-        const midZ = pts[Math.floor(pts.length / 2)].z;
+        const midPoint = pts[Math.floor(pts.length / 2)];
+        if (!midPoint) return;
+        const midZ = midPoint.z;
         const arcAlpha = Math.max(0.12, Math.min(0.78, (midZ + 1.1) / 2.0));
         ctx.strokeStyle = `rgba(244, 215, 155, ${arcAlpha.toFixed(3)})`;
         ctx.lineWidth = 1.35;
         ctx.stroke();
 
-        if (!reducedMotion) {
+        if (!reducedMotion && pts.length > 1) {
           const prog = ((timeSec * 0.42 + arcIdx * 0.19) % 1) * (pts.length - 1);
-          const i0 = Math.floor(prog);
+          const i0 = Math.min(pts.length - 1, Math.max(0, Math.floor(prog)));
           const i1 = Math.min(pts.length - 1, i0 + 1);
-          const frac = prog - i0;
-          const bx = pts[i0].x + (pts[i1].x - pts[i0].x) * frac;
-          const by = pts[i0].y + (pts[i1].y - pts[i0].y) * frac;
-          const bz = pts[i0].z + (pts[i1].z - pts[i0].z) * frac;
-          if (bz > -0.25) {
-            ctx.beginPath();
-            ctx.arc(bx, by, 2.6, 0, Math.PI * 2);
-            ctx.fillStyle = "#fff1c9";
-            ctx.fill();
+          const start = pts[i0];
+          const end = pts[i1];
+          if (start && end) {
+            const frac = prog - i0;
+            const bx = start.x + (end.x - start.x) * frac;
+            const by = start.y + (end.y - start.y) * frac;
+            const bz = start.z + (end.z - start.z) * frac;
+            if (bz > -0.25) {
+              ctx.beginPath();
+              ctx.arc(bx, by, 2.6, 0, Math.PI * 2);
+              ctx.fillStyle = "#fff1c9";
+              ctx.fill();
+            }
           }
         }
       });
@@ -554,7 +561,11 @@ export function CyberScene3D({
         }
         pointerSmoothX += (pointerTargetX - pointerSmoothX) * 0.08;
         pointerSmoothY += (pointerTargetY - pointerSmoothY) * 0.08;
-        renderFrame(elapsed);
+        try {
+          renderFrame(elapsed);
+        } catch {
+          // Keep the animation loop alive if a single frame fails to draw.
+        }
       }
       animId = requestAnimationFrame(tick);
     };
