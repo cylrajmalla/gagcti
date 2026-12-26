@@ -4,7 +4,14 @@ import { Manrope, Space_Grotesk } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { buildOrganizationGraphSchema, SITE_NAME, SITE_URL } from "@/lib/seo";
+import {
+  buildOrganizationGraphSchema,
+  OG_IMAGE_ALT,
+  OG_IMAGE_PATH,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -33,8 +40,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Good As Gold Cyber Technologies Inc. builds production AI & LLM systems, zero-trust cybersecurity, custom software, data platforms, and global engineering teams.",
+  description: SITE_DESCRIPTION,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
@@ -44,6 +50,17 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [
+      { url: "/apple-icon.png", type: "image/png", sizes: "180x180" },
+      { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+    ],
+  },
   openGraph: {
     title: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
     description:
@@ -52,12 +69,27 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        width: 1200,
+        height: 630,
+        alt: OG_IMAGE_ALT,
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
     description:
       "Production AI & LLM systems, zero-trust cybersecurity, custom software engineering, data analytics, and global IT staff augmentation.",
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        alt: OG_IMAGE_ALT,
+      },
+    ],
   },
 };
 

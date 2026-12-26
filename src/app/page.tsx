@@ -30,7 +30,7 @@ import {
   technologyCategories,
   whyGoodAsGold,
 } from "@/data/site-content";
-import { buildPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { buildPageMetadata, buildWebPageSchema, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
@@ -47,7 +47,14 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const homeSchema = {
+const homeSchema = [
+  buildWebPageSchema({
+    name: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
+    description:
+      "Good As Gold Cyber Technologies Inc. delivers production AI & LLM engineering, zero-trust cybersecurity, custom software, data platforms, and global IT talent.",
+    path: "/",
+  }),
+  {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: `${SITE_NAME} Core Capabilities`,
@@ -66,7 +73,8 @@ const homeSchema = {
       },
     },
   })),
-};
+  },
+];
 
 export default function Home() {
   return (

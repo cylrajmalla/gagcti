@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { Reveal3D } from "@/components/reveal-3d";
 import { TiltCard } from "@/components/tilt-card";
-import { buildBreadcrumbSchema, buildPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata, buildWebPageSchema, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Our Engineering & Advisory Team",
@@ -29,10 +29,13 @@ const contactSchemas = [
     { name: "Contact", path: "/contact" },
   ]),
   {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    name: `Contact ${SITE_NAME}`,
-    url: `${SITE_URL}/contact`,
+    ...buildWebPageSchema({
+      name: `Contact ${SITE_NAME}`,
+      description:
+        "Connect with Good As Gold Cyber Technologies Inc. in New York and Kathmandu to discuss AI solutions, cybersecurity, custom software, data platforms, or IT staffing.",
+      path: "/contact",
+      type: "ContactPage",
+    }),
     mainEntity: {
       "@id": `${SITE_URL}/#organization`,
     },

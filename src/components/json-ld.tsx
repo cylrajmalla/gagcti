@@ -1,5 +1,7 @@
+type JsonLdValue = Record<string, unknown> | Record<string, unknown>[];
+
 type JsonLdProps = {
-  data: Record<string, unknown> | Record<string, unknown>[];
+  data: JsonLdValue | object | object[];
 };
 
 export function JsonLd({ data }: JsonLdProps) {

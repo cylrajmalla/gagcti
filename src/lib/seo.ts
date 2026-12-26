@@ -3,6 +3,11 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://goodasgoldtech.com";
 export const SITE_NAME = "Good As Gold Cyber Technologies Inc.";
 export const SITE_SHORT_NAME = "Good As Gold";
+export const SITE_DESCRIPTION =
+  "Good As Gold Cyber Technologies Inc. builds production AI & LLM systems, zero-trust cybersecurity, custom software, data platforms, and global engineering teams.";
+export const OG_IMAGE_PATH = "/images/og-image.png";
+export const OG_IMAGE_ALT =
+  "Good As Gold Cyber Technologies Inc. — Enterprise AI, Cybersecurity, Custom Software Engineering & Data";
 
 type PageSeoConfig = {
   title: string;
@@ -54,7 +59,7 @@ export function buildPageMetadata({
       type: "website",
       images: [
         {
-          url: "/images/og-image.png",
+          url: OG_IMAGE_PATH,
           width: 1200,
           height: 630,
           alt: socialTitle,
@@ -66,7 +71,12 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: ["/images/og-image.png"],
+      images: [
+        {
+          url: OG_IMAGE_PATH,
+          alt: socialTitle,
+        },
+      ],
     },
     robots: noIndex
       ? {
@@ -113,6 +123,7 @@ export function buildOrganizationGraphSchema() {
         ],
         description:
           "Good As Gold Cyber Technologies Inc. delivers AI and LLM engineering, cybersecurity architecture, custom software development, data analytics, and global IT staff augmentation.",
+        email: "clients@goodasgoldtech.com",
         founder: {
           "@type": "Person",
           "@id": `${SITE_URL}/#founder`,
@@ -175,12 +186,44 @@ export function buildOrganizationGraphSchema() {
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
         name: SITE_NAME,
+        alternateName: SITE_SHORT_NAME,
+        description: SITE_DESCRIPTION,
         publisher: {
           "@id": `${SITE_URL}/#organization`,
         },
         inLanguage: "en-US",
       },
     ],
+  };
+}
+
+export function buildWebPageSchema({
+  name,
+  description,
+  path,
+  type = "WebPage",
+}: {
+  name: string;
+  description: string;
+  path: string;
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+}) {
+  const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
+    isPartOf: {
+      "@id": `${SITE_URL}/#website`,
+    },
+    about: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    inLanguage: "en-US",
   };
 }
 

@@ -3,10 +3,32 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Reveal3D } from "@/components/reveal-3d";
+import { OG_IMAGE_ALT, OG_IMAGE_PATH, SITE_NAME } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
   description: "The page you requested could not be found on Good As Gold Cyber Technologies Inc.",
+  openGraph: {
+    title: `Page Not Found | ${SITE_NAME}`,
+    description: "The page you requested could not be found on Good As Gold Cyber Technologies Inc.",
+    siteName: SITE_NAME,
+    type: "website",
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        width: 1200,
+        height: 630,
+        alt: OG_IMAGE_ALT,
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Page Not Found | ${SITE_NAME}`,
+    description: "The page you requested could not be found on Good As Gold Cyber Technologies Inc.",
+    images: [OG_IMAGE_PATH],
+  },
 };
 
 export default function NotFound() {

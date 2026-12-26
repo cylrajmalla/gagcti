@@ -77,7 +77,11 @@ export default function CareersPage() {
         </div>
       </Reveal3D>
 
-      <section id="open-roles" aria-label="Open career opportunities" className="mt-12 grid gap-6 scroll-mt-24">
+      <section id="open-roles" aria-labelledby="open-roles-heading" className="mt-12 scroll-mt-24">
+        <h2 id="open-roles-heading" className="sr-only">
+          Open career opportunities
+        </h2>
+        <div className="grid gap-6">
         {careers.map(({ title, type, location }, index) => (
           <Reveal3D key={title} priority={index < 2} delay={index * 70}>
             <TiltCard
@@ -107,6 +111,7 @@ export default function CareersPage() {
             </TiltCard>
           </Reveal3D>
         ))}
+        </div>
       </section>
 
       <Reveal3D className="mt-16">
