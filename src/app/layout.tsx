@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
+    default: "AI, Cybersecurity & Software Engineering | Good As Gold",
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -62,9 +62,8 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
-    description:
-      "Production AI & LLM systems, zero-trust cybersecurity, custom software engineering, data analytics, and global IT staff augmentation.",
+    title: "AI, Cybersecurity & Software Engineering | Good As Gold",
+    description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_US",
@@ -81,9 +80,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
-    description:
-      "Production AI & LLM systems, zero-trust cybersecurity, custom software engineering, data analytics, and global IT staff augmentation.",
+    title: "AI, Cybersecurity & Software Engineering | Good As Gold",
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: OG_IMAGE_PATH,

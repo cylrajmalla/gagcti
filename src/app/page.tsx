@@ -12,10 +12,12 @@ import {
 } from "lucide-react";
 
 import { CyberScene3D } from "@/components/cyber-scene-3d";
+import { FaqSection } from "@/components/faq-section";
 import { JsonLd } from "@/components/json-ld";
 import { Reveal3D } from "@/components/reveal-3d";
 import { SectionIntro } from "@/components/section-intro";
 import { TiltCard } from "@/components/tilt-card";
+import { homeFaqs } from "@/data/page-content";
 import {
   aiCapabilities,
   capabilityStrip,
@@ -30,18 +32,27 @@ import {
   technologyCategories,
   whyGoodAsGold,
 } from "@/data/site-content";
-import { buildPageMetadata, buildWebPageSchema, SITE_NAME, SITE_URL } from "@/lib/seo";
+import {
+  buildFaqPageSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
+
+const homeTitle = "AI, Cybersecurity & Software Engineering | Good As Gold";
+const homeDescription =
+  "Good As Gold builds production AI and LLM systems, cybersecurity programs, custom software, and data platforms, with engineering teams delivered worldwide.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
-  description:
-    "Good As Gold Cyber Technologies Inc. delivers production AI & LLM engineering, zero-trust cybersecurity, custom software, data platforms, and global IT talent.",
+  title: homeTitle,
+  description: homeDescription,
   path: "/",
   absoluteTitle: true,
   keywords: [
     "AI software development company",
     "LLM and AI agent engineering",
-    "zero-trust cybersecurity consulting",
+    "cybersecurity services",
     "custom enterprise software development",
     "global IT staff augmentation",
   ],
@@ -49,11 +60,11 @@ export const metadata: Metadata = buildPageMetadata({
 
 const homeSchema = [
   buildWebPageSchema({
-    name: `${SITE_NAME} | Enterprise AI, Cybersecurity & Custom Software`,
-    description:
-      "Good As Gold Cyber Technologies Inc. delivers production AI & LLM engineering, zero-trust cybersecurity, custom software, data platforms, and global IT talent.",
+    name: homeTitle,
+    description: homeDescription,
     path: "/",
   }),
+  buildFaqPageSchema(homeFaqs, "/"),
   {
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -67,7 +78,7 @@ const homeSchema = [
       description: service.description,
       url: service.href.startsWith("/contact")
         ? `${SITE_URL}/services`
-        : `${SITE_URL}${service.href}`,
+        : `${SITE_URL}${service.href.split("#")[0]}`,
       provider: {
         "@id": `${SITE_URL}/#organization`,
       },
@@ -90,16 +101,18 @@ export default function Home() {
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr]">
             <Reveal3D priority>
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d7b57a]/30 bg-[#d7b57a]/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f4d79b]">
-                <Sparkles size={12} /> Global technology capability
+                <Sparkles size={12} /> Building the intelligence behind tomorrow.
               </div>
-              <h1 className="max-w-3xl text-balance text-4xl font-semibold leading-[0.98] tracking-[-0.05em] text-white sm:text-5xl lg:text-6xl xl:text-7xl">
-                BUILDING THE INTELLIGENCE BEHIND TOMORROW.
+              <h1 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+                AI, Cybersecurity & Software Engineering for Global Business
               </h1>
               <p className="mt-6 max-w-2xl text-lg text-stone-200">
                 AI. Cybersecurity. Software. Data. Built for the next generation of global business.
               </p>
               <p className="mt-4 max-w-2xl text-base leading-7 text-stone-300">
-                Good As Gold Cyber Technologies Inc. helps organizations transform ambitious ideas into secure, intelligent, scalable technology solutions.
+                Good As Gold Cyber Technologies Inc. builds production AI and LLM systems,
+                cybersecurity programs, custom software, and data platforms, and provides IT staff
+                augmentation for organizations worldwide.
               </p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
                 <Link
@@ -221,6 +234,12 @@ export default function Home() {
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#f4d79b] transition-colors hover:text-white"
               >
                 About Our Global Offices <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/global-presence"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-stone-300 transition-colors hover:text-[#f4d79b]"
+              >
+                Global Presence <ArrowRight size={16} />
               </Link>
               <Link
                 href="/leadership"
@@ -436,6 +455,7 @@ export default function Home() {
           <SectionIntro
             eyebrow="Industries"
             title="Built for complex, high-stakes environments."
+            description="Technology solutions for FinTech, healthcare, SaaS, and other high-stakes sectors."
             align="center"
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-5">
@@ -456,6 +476,14 @@ export default function Home() {
               </Reveal3D>
             ))}
           </div>
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/industries"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#f4d79b] transition-colors hover:text-white"
+            >
+              Explore industry solutions <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -465,8 +493,14 @@ export default function Home() {
             <SectionIntro
               eyebrow="Global Presence"
               title="GLOBAL THINKING. LOCAL EXECUTION."
-              description="We work with organizations and partners across the Americas, Europe, Australia, the Middle East, and Asia-Pacific."
+              description="We work with organizations and partners across the Americas, Europe, Australia, the Middle East, and Asia-Pacific, with hubs in New York and Kathmandu."
             />
+            <Link
+              href="/global-presence"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#f4d79b] transition-colors hover:text-white"
+            >
+              See global delivery <ArrowRight size={16} />
+            </Link>
           </div>
           <Reveal3D delay={100}>
             <div className="panel-surface relative overflow-hidden rounded-[28px] border border-white/10 p-6">
@@ -530,6 +564,15 @@ export default function Home() {
             </Reveal3D>
           ))}
         </div>
+      </section>
+
+      <section aria-label="Frequently asked questions" className="section-shell pb-8">
+        <FaqSection
+          id="home-faq"
+          title="Questions about working with Good As Gold"
+          description="A short overview of services, locations, and how to start a conversation."
+          faqs={homeFaqs}
+        />
       </section>
 
       <section aria-label="Careers call to action" className="bg-[#090d12] py-24">
