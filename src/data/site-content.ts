@@ -99,7 +99,7 @@ export const services: Service[] = [
     title: "Digital Transformation",
     description:
       "Modernize legacy systems, optimize workflows, adopt cloud technologies, and integrate intelligent automation.",
-    href: "/contact?service=Digital+Transformation",
+    href: "/software-engineering#legacy-modernization",
     icon: Workflow,
   },
 ];

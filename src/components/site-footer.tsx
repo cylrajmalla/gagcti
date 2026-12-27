@@ -46,6 +46,7 @@ export function SiteFooter() {
               <li><Link href="/ai-solutions" className="transition-colors hover:text-[#f4d79b]">AI Solutions</Link></li>
               <li><Link href="/cybersecurity" className="transition-colors hover:text-[#f4d79b]">Cybersecurity</Link></li>
               <li><Link href="/staff-augmentation" className="transition-colors hover:text-[#f4d79b]">Staff Augmentation</Link></li>
+              <li><Link href="/software-engineering#legacy-modernization" className="transition-colors hover:text-[#f4d79b]">Digital Transformation</Link></li>
             </ul>
           </div>
 

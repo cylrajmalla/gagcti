@@ -4,7 +4,7 @@ export const SITE_URL = "https://goodasgoldtech.com";
 export const SITE_NAME = "Good As Gold Cyber Technologies Inc.";
 export const SITE_SHORT_NAME = "Good As Gold";
 export const SITE_DESCRIPTION =
-  "Good As Gold Cyber Technologies Inc. builds production AI & LLM systems, zero-trust cybersecurity, custom software, data platforms, and global engineering teams.";
+  "Good As Gold builds production AI and LLM systems, cybersecurity programs, custom software, and data platforms, with engineering teams delivered worldwide.";
 export const OG_IMAGE_PATH = "/images/og-image.png";
 export const OG_IMAGE_ALT =
   "Good As Gold Cyber Technologies Inc. — Enterprise AI, Cybersecurity, Custom Software Engineering & Data";
@@ -236,6 +236,30 @@ export function buildBreadcrumbSchema(items: { name: string; path: string }[]) {
       position: index + 1,
       name: item.name,
       item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export function buildFaqPageSchema(faqs: FaqItem[], path: string) {
+  const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
     })),
   };
 }
